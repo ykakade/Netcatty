@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Ban, RotateCcw } from "lucide-react";
+import { ArrowRight, Ban, RotateCcw } from "lucide-react";
 import type { HotkeyScheme, KeyBinding } from "../../../domain/models";
 import { keyEventToString } from "../../../domain/models";
 import { useI18n } from "../../../application/i18n/I18nProvider";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
+import { useSettingsFocus } from "../SettingsFocusContext";
 import { SectionHeader, Select, SettingsAnchor, SettingsTabContent, SettingRow, Toggle } from "../settings-ui";
 import { isAppLockOverlayActive } from '../../../infrastructure/appLockOverlayDom';
 
@@ -39,6 +40,7 @@ export default function SettingsShortcutsTab(props: {
     setIsHotkeyRecording,
   } = props;
   const { t } = useI18n();
+  const { requestFocus } = useSettingsFocus();
 
   const [recordingBindingId, setRecordingBindingId] = useState<string | null>(null);
   const [recordingScheme, setRecordingScheme] = useState<"mac" | "pc" | null>(null);
@@ -151,6 +153,15 @@ export default function SettingsShortcutsTab(props: {
 
   return (
     <SettingsTabContent value="shortcuts">
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={() => requestFocus({ tab: "system", anchorId: "system-global-hotkey-toggle" })}
+      >
+        {t("settings.globalHotkey.title")}
+        <ArrowRight size={14} className="ml-2" aria-hidden="true" />
+      </Button>
       <SectionHeader title={t("settings.shortcuts.section.scheme")} />
       <div className="space-y-0 divide-y divide-border rounded-lg border bg-card px-4">
         <SettingRow
